@@ -3,10 +3,15 @@ VERSION:2.0
 PRODID:-//Serge et Liliane//Mariage civil//FR
 BEGIN:VEVENT
 UID:civil-20270213@serge-et-liliane
-DTSTAMP:20261223T000000Z
+DTSTAMP:20261223T164500Z
+SEQUENCE:1
 DTSTART:20270213T160000Z
 SUMMARY:Mariage civil de Serge et Liliane
-LOCATION:Parvis des Hôtes\, Ambowe
-DESCRIPTION:Accueil à 17 h. Cérémonie à 17 h 30. Réception à 18 h 30.
+LOCATION:Le Parvis des Hôtes\, Ambowe\, Libreville\, Gabon
+GEO:0.4469112;9.4305294
+URL:https://www.google.com/maps/dir/?api=1&destination=0.4469112%2C9.43052
+ 94&destination_place_id=ChIJd2rbR1AlfxARSWkaMxz9LE4
+DESCRIPTION:Accueil à 17 h. Cérémonie à 17 h 30. Réception à 18 h 30
+ .
 END:VEVENT
 END:VCALENDAR

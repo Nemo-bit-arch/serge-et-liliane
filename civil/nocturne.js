@@ -2,6 +2,21 @@
 (()=>{
  const scene=el('invitation'), portraits=[...scene.querySelectorAll('.portraits img')];
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+ const premiere=el('premiere');
+ function enter(music){
+   if(!premiere.open||premiere.classList.contains('leaving'))return;
+   if(music&&sound.paused)el('music').click();
+   premiere.classList.add('leaving');
+   const end=()=>{
+     premiere.close();
+     el('titre').setAttribute('tabindex','-1');
+     el('titre').focus({preventScroll:true});
+   };
+   if(reduce.matches)end();else setTimeout(end,1640);
+ }
+ el('unlock').onclick=()=>enter(false);
+ el('unlockMusic').onclick=()=>enter(true);
+ premiere.addEventListener('cancel',e=>{e.preventDefault();enter(false)});
  const motes=scene.querySelector('.motes');
  if(!reduce.matches){
    const fragment=document.createDocumentFragment();
@@ -64,7 +79,38 @@
  image.loading='lazy';image.alt='Serge et Liliane';image.src='images/union.webp';
  lastButton.setAttribute('aria-label','Agrandir la photo '+(lastPhoto+1));
  lastButton.append(image);lastButton.onclick=()=>showPhoto(lastPhoto);
- strip.append(lastButton);count();
+ strip.append(lastButton);
+ let current=0,press;
+ function focusPrint(next){
+   current=(next+photos.length)%photos.length;
+   [...strip.children].forEach((photo,i)=>{
+     let offset=i-current;
+     if(offset>2)offset-=photos.length;
+     if(offset< -2)offset+=photos.length;
+     photo.style.setProperty('--offset',offset);
+     photo.style.setProperty('--depth',Math.abs(offset));
+     photo.style.setProperty('--order',3-Math.abs(offset));
+     photo.toggleAttribute('data-active',!offset);
+     photo.setAttribute('aria-label',(offset?'Choisir':'Agrandir')+' la photo '+(i+1));
+     photo.onclick=()=>offset?focusPrint(i):showPhoto(i);
+   });
+   el('counter').textContent=String(current+1).padStart(2,'0')+' / 05';
+ }
+ el('prev').onclick=()=>focusPrint(current-1);
+ el('next').onclick=()=>focusPrint(current+1);
+ strip.addEventListener('touchstart',e=>{press=e.touches[0]},{passive:true});
+ strip.addEventListener('touchend',e=>{
+   if(!press)return;
+   const end=e.changedTouches[0],distance=press.clientX-end.clientX;
+   if(Math.abs(distance)>38&&Math.abs(distance)>Math.abs(press.clientY-end.clientY)*1.3)focusPrint(current+Math.sign(distance));
+   press=null;
+ },{passive:true});
+ strip.onkeydown=e=>{
+   if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+   e.preventDefault();focusPrint(current+(e.key==='ArrowLeft'?-1:1));strip.children[current].focus({preventScroll:true});
+ };
+ album.addEventListener('close',()=>focusPrint(active));
+ focusPrint(0);
  const tones=['La douceur d’un jardin à la tombée du jour.','La lumière de deux alliances qui se répondent.','La chaleur de la terre qui nous rassemble.'];
  const buttons=Array.from(document.querySelectorAll('.silks button'));
  buttons.forEach((btn,i)=>btn.onclick=()=>{

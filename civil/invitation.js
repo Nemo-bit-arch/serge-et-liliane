@@ -43,6 +43,7 @@ function move(direction){
   strip.scrollLeft=direction>0&&strip.scrollLeft>=max-2?0:direction<0&&strip.scrollLeft<2?max:strip.scrollLeft+step()*direction;
 }
 function count(){
+  if(strip.classList.contains('deck'))return;
   el('counter').parentElement.hidden=strip.scrollWidth<=strip.clientWidth+1;
   const start=Math.round(strip.scrollLeft/step())+1;
   const end=Math.min(start+Math.floor(strip.clientWidth/step())-1,photos.length);
@@ -82,24 +83,59 @@ function fields(){
   }
 }
 form.oninput=fields;fields();
+let billetArt;
+function prepareArtwork(){
+  if(!billetArt){
+    const motif=new Image();
+    motif.src='images/rideau-mobile.webp';
+    billetArt=Promise.allSettled([motif.decode(),document.fonts.load('500 62px "Cormorant Garamond"'),document.fonts.load('italic 400 84px "Cormorant Garamond"')]).then(()=>motif);
+  }
+  return billetArt;
+}
+function drawPass(canvas,qr,person,motif){
+  const n=qr.getModuleCount(),side=(n+8)*12,ctx=canvas.getContext('2d');
+  ctx.fillStyle='#182310';ctx.fillRect(0,0,840,1320);
+  if(motif?.naturalWidth){
+    ctx.drawImage(motif,0,0,840,1320);
+    ctx.fillStyle='#08100345';ctx.fillRect(0,0,840,1320);
+  }
+  const cream='#fff9ed',gold='#eace91',ink='#192e1b';
+  function line(text,y,size,color=cream,font='400',max=690){
+    ctx.textAlign='center';ctx.fillStyle=color;
+    ctx.font=font+' '+size+'px '+(size>=38?'"Cormorant Garamond", Georgia, serif':'"DM Sans", sans-serif');
+    ctx.fillText(text,420,y,max);
+  }
+  ctx.strokeStyle=gold;ctx.lineWidth=2;ctx.strokeRect(25,25,790,1270);
+  line('M A R I A G E   C I V I L',120,23,gold,'500',438);
+  line('Serge & Liliane',217,84,cream,'italic 400',625);
+  ctx.fillStyle=cream;ctx.beginPath();ctx.roundRect(68,283,704,856,[22]);ctx.fill();
+  ctx.strokeStyle='#c09a57';ctx.strokeRect(83,298,674,826);
+  line(person.first+' '+person.last,381,60,ink,'500',620);
+  const x=(840-side)/2,top=677-side/2;
+  ctx.fillStyle='#fff';ctx.fillRect(x,top,side,side);
+  ctx.fillStyle='#142117';
+  for(let y=0;y<n;y++)for(let j=0;j<n;j++)if(qr.isDark(y,j))ctx.fillRect(x+(j+4)*12,top+(y+4)*12,12,12);
+  line('Samedi 13 février 2027',985,45,ink,'500');
+  line('Accueil à 17 h   ·   Cérémonie à 17 h 30',1031,27,ink);
+  line('Le Parvis des Hôtes, Ambowe, Libreville',1080,26,ink);
+  line('Billet nominatif   ✦   Une seule entrée',1220,27,cream,'500',625);
+}
 function pass(person,index){
   const qr=qrcode(0,'M');qr.addData('SL2:'+person.code);qr.make();
-  const canvas=document.createElement('canvas'),n=qr.getModuleCount(),side=(n+8)*12;
-  canvas.width=840;canvas.height=1000;
-  const ctx=canvas.getContext('2d');ctx.fillStyle='#fffcf4';ctx.fillRect(0,0,840,1000);
-  ctx.strokeStyle='#ac8743';ctx.lineWidth=2;ctx.strokeRect(22,22,796,956);
-  ctx.fillStyle='#314632';ctx.textAlign='center';ctx.font='52px Georgia';ctx.fillText('Serge & Liliane',420,100);
-  ctx.font='25px sans-serif';ctx.fillText('13 février 2027   ·   17 h   ·   Parvis des Hôtes',420,160);
-  const x=(840-side)/2;ctx.fillStyle='#fff';ctx.fillRect(x,196,side,side);
-  ctx.fillStyle='#162418';
-  for(let y=0;y<n;y++)for(let j=0;j<n;j++)if(qr.isDark(y,j))ctx.fillRect(x+(j+4)*12,196+(y+4)*12,12,12);
-  ctx.font='bold 36px Georgia';ctx.fillText(person.first+' '+person.last,420,852,740);
-  ctx.font='25px sans-serif';ctx.fillText('Billet individuel · Une seule entrée',420,917);
+  const canvas=document.createElement('canvas');
+  canvas.width=840;canvas.height=1320;
   const div=document.createElement('div'),image=new Image(),label=document.createElement('p'),a=document.createElement('a');
-  div.className='pass';image.src=canvas.toDataURL();image.alt='Billet de '+person.first+' '+person.last;
+  div.className='pass';image.alt='Billet de '+person.first+' '+person.last;
   label.textContent=person.entered?'Entrée déjà enregistrée':person.table?'Table '+person.table:'Table indiquée à l’accueil';
-  a.className='plain';a.textContent='Enregistrer le billet de '+person.first;a.download='billet-'+(index+1)+'.png';a.href=image.src;
-  div.append(image,label,a);return div;
+  a.className='plain';a.textContent='Enregistrer le billet de '+person.first;a.download='billet-'+(index+1)+'.png';
+  function paint(motif){
+    drawPass(canvas,qr,person,motif);
+    a.href=image.src=canvas.toDataURL('image/png');
+  }
+  div.append(image,label,a);
+  const fallback=setTimeout(()=>paint(null),2500);
+  prepareArtwork().then(motif=>{clearTimeout(fallback);paint(motif)});
+  return div;
 }
 function render(record){
   form.hidden=true;el('ticket').hidden=false;
