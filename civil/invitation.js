@@ -22,7 +22,7 @@ function tick(){
   setTimeout(tick,1000);
 }
 tick();
-const photos=['jardin','baiser','fete','main','rouge','serge','liliane','bleu'];
+const photos=['jardin','baiser','fete','main'];
 const strip=el('strip'), album=el('album');
 let active=0;
 function showPhoto(i){
@@ -34,7 +34,7 @@ function showPhoto(i){
 photos.forEach((name,i)=>{
   const button=document.createElement('button'),img=new Image();
   img.loading='lazy';img.src='images/'+name+'.webp';
-  img.alt=['serge','bleu'].includes(name)?'Serge':name==='liliane'?'Liliane':'Serge et Liliane';
+  img.alt='Serge et Liliane';
   button.setAttribute('aria-label','Agrandir la photo '+(i+1));button.append(img);button.onclick=()=>showPhoto(i);strip.append(button);
 });
 const step=()=>strip.children[1].offsetLeft-strip.children[0].offsetLeft;
@@ -43,6 +43,7 @@ function move(direction){
   strip.scrollLeft=direction>0&&strip.scrollLeft>=max-2?0:direction<0&&strip.scrollLeft<2?max:strip.scrollLeft+step()*direction;
 }
 function count(){
+  el('counter').parentElement.hidden=strip.scrollWidth<=strip.clientWidth+1;
   const start=Math.round(strip.scrollLeft/step())+1;
   const end=Math.min(start+Math.floor(strip.clientWidth/step())-1,photos.length);
   el('counter').textContent=start+(end>start?' – '+end:'')+' / '+photos.length;
