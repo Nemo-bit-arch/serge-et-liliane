@@ -1,0 +1,12 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Serge et Liliane//Mariage civil//FR
+BEGIN:VEVENT
+UID:civil-20270213@serge-et-liliane
+DTSTAMP:20261223T000000Z
+DTSTART:20270213T160000Z
+SUMMARY:Mariage civil de Serge et Liliane
+LOCATION:Parvis des Hôtes\, Ambowe
+DESCRIPTION:Accueil à 17 h. Cérémonie à 17 h 30. Réception à 18 h 30.
+END:VEVENT
+END:VCALENDAR

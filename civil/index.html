@@ -1,13 +1,91 @@
 <!doctype html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#191821"><meta name="referrer" content="no-referrer"><title>Serge & Liliane · Le mariage civil</title><link rel="icon" href="../assets/monogramme.svg"><link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="civil.css"><script defer src="vendor/qrcode.js"></script><script defer src="commun.js"></script><script defer src="invitation.js"></script></head>
-<body><header class="mast"><a class="brand" href="#affiche">S <i>&amp;</i> L</a><span>Mariage civil</span><a href="#presence">Ma présence</a></header>
-<main><section class="poster" id="affiche" aria-labelledby="titre"><div class="photos"><img src="../assets/serge-blanc.webp" alt="Serge"><img src="../assets/liliane-bleu.webp" alt="Liliane"></div><div class="poster-text"><p class="eyebrow">À l’affiche · Cinéma africain</p><h1 id="titre">Serge <i>&amp;</i><br>Liliane</h1><p class="line">Deux parcours, une histoire à écrire ensemble.</p><a class="cta" href="#presence">Confirmer ma présence</a></div></section>
-<section class="invitation"><div><p class="eyebrow">L’invitation</p><h2>Au premier rang<br><i>de notre histoire.</i></h2></div><div><p>Le jour où nous nous dirons oui, les visages que nous aimerions retrouver dans la salle sont les vôtres. Nous vous invitons à partager notre mariage civil.</p><p class="signature">C. Serge Abessolo &amp; P. Liliane Bruneau</p><p class="details">La date, l’heure et le lieu du civil seront précisés ici.</p></div></section>
-<section class="rsvp" id="presence"><div class="intro"><p class="eyebrow">Réservation</p><h2>Votre place <i>parmi nous.</i></h2><p>Une confirmation suffit pour votre foyer. Présentez-vous ensemble avec votre billet à l’entrée, même si votre table est attribuée plus tard.</p></div>
-<div class="paper"><form id="rsvp"><h3>Confirmer ma présence</h3><fieldset><legend>À quel nom ?</legend><div class="pair"><label>Prénom<input name="first" autocomplete="given-name" required maxlength="70"></label><label>Nom<input name="last" autocomplete="family-name" required maxlength="70"></label></div></fieldset>
+<html lang="fr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#faf8f1"><meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow">
+<title>Serge &amp; Liliane · Mariage civil · 13 février 2027</title>
+<meta name="description" content="Serge et Liliane vous invitent à célébrer leur mariage civil au Parvis des Hôtes, à Ambowe.">
+<link rel="preload" href="images/union.webp" as="image"><link rel="preload" href="../assets/font-2.woff" as="font" type="font/woff" crossorigin>
+<link rel="stylesheet" href="../assets/fonts.css"><link rel="stylesheet" href="civil.css?v=20270213">
+<script defer src="commun.js?v=20270213"></script><script defer src="vendor/qrcode.js"></script><script defer src="invitation.js?v=20270213"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+<symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 0116 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
+<symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+<symbol id="spark" viewBox="0 0 32 40"><path fill="currentColor" stroke="none" d="M16 0Q15 19 0 20Q15 21 16 40Q17 21 32 20Q17 19 16 0"/></symbol>
+<symbol id="leaf" viewBox="0 0 112 50"><g stroke-width="1" stroke="currentColor" fill="none">
+<path d="M2 42Q58 39 96 10M13 41Q28 22 38 23Q30 36 13 41M34 38Q43 14 57 11Q53 24 34 38M53 32Q63 10 77 5Q73 18 53 32M76 22Q95 0 111 2Q96 17 76 22M21 40Q39 37 53 47Q35 49 21 40M46 35Q63 26 78 35Q63 40 46 35M67 27Q87 13 100 20Q82 28 67 27"/></g></symbol>
+</svg>
+<div class="opening" id="invitation">
+<header class="mast">
+<a href="#invitation" class="brand" aria-label="Serge et Liliane">S<span>L</span></a>
+<nav id="links" aria-label="Navigation principale">
+<a href="#invitation">L’invitation</a><a href="#programme">Programme</a><a href="#galerie">Galerie</a><a href="#presence">Présence</a>
+</nav>
+<div class="tools"><button id="music" aria-pressed="false" aria-label="Lancer la musique"><span class="bars"><i></i><i></i><i></i><i></i><i></i></span><span>Musique</span></button>
+<button id="menu" aria-label="Menu" aria-expanded="false" aria-controls="links"><i></i><i></i></button></div>
+<audio id="sound" preload="none" loop src="melodie.mp3"></audio>
+</header>
+<section class="hero" aria-labelledby="titre">
+<div class="flourish"></div>
+<div class="copy">
+<p class="eyebrow">Mariage civil</p>
+<h1 id="titre">Serge <span class="amp">&amp;</span> Liliane</h1>
+<p class="date">Samedi 13 février 2027</p>
+<p class="venue"><svg><use href="#pin"/></svg>Parvis des Hôtes, Ambowe</p>
+<a class="cta" href="#presence"><svg><use href="#mail"/></svg>Confirmer ma présence</a>
+</div>
+<div class="portrait">
+<div class="arch"><img src="images/union.webp" alt="Serge Abessolo et Liliane Bruneau" fetchpriority="high" width="888" height="1280"></div>
+<svg class="star"><use href="#spark"/></svg><svg class="star little"><use href="#spark"/></svg>
+<img class="roses" src="images/roses.webp" alt="">
+</div>
+</section>
+</div>
+<main>
+<section class="clock" aria-label="Compte à rebours">
+<svg><use href="#leaf"/></svg>
+<div id="timer" role="timer"><p><b>–</b>Jours</p><p><b>–</b>Heures</p><p><b>–</b>Minutes</p><p><b>–</b>Secondes</p></div>
+<svg><use href="#leaf"/></svg></section>
+<section class="day" id="programme">
+<div class="letter"><svg><use href="#spark"/></svg>
+<h2>Le jour de notre <em>oui</em></h2>
+<p>Quand nos deux noms se poseront côte à côte sur le papier, nous lèverons les yeux pour croiser vos regards. C’est avec vous que nous voulons garder le souvenir de cet instant.</p>
+<p class="signature">C. Serge Abessolo &amp; P. Liliane Bruneau</p></div>
+<div class="schedule">
+<p class="eyebrow">Le programme</p>
+<ol><li><time>17 h</time>Accueil des invités</li><li><time>17 h 30</time>Cérémonie civile</li><li><time>18 h 30</time>Réception</li></ol>
+<p>Parvis des Hôtes, Ambowe</p>
+<a href="civil.ics" download>Ajouter à mon agenda</a>
+</div>
+</section>
+<section class="gallery" id="galerie">
+<p class="eyebrow">Galerie</p><h2>Instants <em>à deux</em></h2>
+<div class="strip" id="strip"></div>
+<div class="pagination"><button aria-label="Photos précédentes" id="prev">‹</button><span id="counter" aria-live="polite"></span><button aria-label="Photos suivantes" id="next">›</button></div>
+</section>
+<dialog id="album" aria-label="Galerie photos"><button id="close" aria-label="Fermer">×</button><button id="back" aria-label="Photo précédente">‹</button><img id="photo-large" alt=""><button id="forward" aria-label="Photo suivante">›</button></dialog>
+<section id="presence" class="rsvp">
+<div class="intro"><p class="eyebrow">Votre réponse</p><h2>Serez-vous<br><em>des nôtres ?</em></h2>
+<p>Merci de confirmer votre présence au plus tard le <strong>7 février 2027</strong>.</p>
+<p>Une seule réponse suffit pour votre famille. Après validation par les mariés, chacun recevra ici son billet personnel.</p>
+<p>Un espace de 20 places est réservé aux enfants.</p></div>
+<div class="paper">
+<form id="rsvp">
+<fieldset><legend>Votre nom</legend><div class="pair"><label>Prénom<input name="first" autocomplete="given-name" required maxlength="60"></label><label>Nom<input name="last" autocomplete="family-name" required maxlength="60"></label></div></fieldset>
 <fieldset><legend>Vous venez</legend><div class="options"><label><input type="radio" name="adults" value="1" checked> En solo</label><label><input type="radio" name="adults" value="2"> En couple</label></div></fieldset>
-<fieldset id="partner" hidden disabled><legend>La personne qui vous accompagne</legend><div class="pair"><label>Prénom<input name="partnerFirst" required maxlength="70"></label><label>Nom<input name="partnerLast" required maxlength="70"></label></div></fieldset>
-<fieldset><legend>Des enfants vous accompagnent-ils ?</legend><div class="options"><label><input type="radio" name="kids" value="non" checked> Non</label><label><input type="radio" name="kids" value="oui"> Oui</label></div><label id="kid-count" hidden>Nombre d’enfants<input name="children" type="number" min="1" max="99" step="1" value="1" disabled required></label></fieldset>
-<p class="fine">Vos renseignements servent au placement et à l’accueil le jour du mariage.</p><button class="cta" id="confirm">Confirmer et obtenir mon billet</button></form>
-<section id="ticket" hidden><p class="eyebrow">Billet de mariage civil</p><h3>Votre présence est confirmée.</h3><p id="holders"></p><p id="places"></p><p id="placement"></p><canvas id="qr" width="300" height="300" aria-label="QR code d’entrée de votre foyer"></canvas><a class="cta" id="download" download="billet-serge-liliane.png">Enregistrer mon billet</a><p class="fine">Gardez une copie sur votre téléphone. Une seule validation permet l’entrée de tout votre foyer.</p></section><p role="status" id="status"></p></div></section></main>
-<footer>Serge <i>&amp;</i> Liliane · Mariage civil</footer></body></html>
+<fieldset id="partner" hidden disabled><legend>Votre partenaire</legend><div class="pair"><label>Prénom<input name="partnerFirst" required maxlength="60"></label><label>Nom<input name="partnerLast" required maxlength="60"></label></div></fieldset>
+<fieldset><legend>Des enfants vous accompagnent-ils ?</legend><div class="options"><label><input type="radio" name="kids" value="non" checked> Non</label><label><input type="radio" name="kids" value="oui"> Oui</label></div><label id="kid-count" hidden>Nombre d’enfants<input name="children" type="number" min="1" max="20" step="1" value="1" disabled required></label><div id="minors"></div></fieldset>
+<p class="fine">Ces informations sont réservées à l’organisation du mariage et au contrôle des entrées.</p>
+<button class="cta" id="confirm">Envoyer ma réponse</button>
+</form>
+<section id="ticket" hidden><h3 id="decision"></h3><div id="passes"></div>
+<div class="follow"><button id="refresh" class="cta">Vérifier ma demande</button>
+<p class="fine">Conservez ce lien privé pour retrouver votre réponse et vos billets sur un autre appareil. Toute personne disposant du lien y aura accès.</p>
+<button id="copy" class="plain">Copier mon lien privé</button><input id="private" aria-label="Lien de suivi privé" readonly hidden></div></section>
+<p role="status" id="status"></p></div>
+</section></main>
+<footer><a href="#invitation">Serge &amp; Liliane</a><span>13 · 02 · 2027</span></footer>
+</body></html>

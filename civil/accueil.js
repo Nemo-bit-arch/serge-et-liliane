@@ -4,15 +4,15 @@ const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d',{willRe
 function stop(){if(stream)stream.getTracks().forEach(t=>t.stop());stream=null;el('video').srcObject=null;el('video').hidden=true;el('stop').hidden=true;}
 function reset(){serial++;current='';el('result').hidden=true;el('admit').disabled=true;el('status').textContent='';}
 function render(r){
-  el('family').textContent=names(r);el('composition').textContent=seats(r);el('seat').textContent=r.table?'Table : '+r.table:'Table à préciser auprès des mariés.';
+  el('family').textContent=names(r);el('composition').textContent=r.legacy?'Ancien billet collectif · '+seats(r):r.main.child?'Enfant':'Adulte';el('seat').textContent=r.table?'Table : '+r.table:'Table à préciser auprès des mariés.';
   const when=r.entered?new Date(r.entered).toLocaleTimeString('fr-FR',{timeZone:'Africa/Libreville',hour:'2-digit',minute:'2-digit'}):'';
-  el('state').textContent=r.entered?'Billet déjà utilisé · Entrée enregistrée à '+when+'.':'Billet valable. Vérifiez le nom et la composition du foyer avant de valider.';
+  el('state').textContent=r.entered?'Billet déjà utilisé · Entrée enregistrée à '+when+'.':'Billet valable. Vérifiez l’identité de la personne avant de valider.';
   el('admit').hidden=!!r.entered;el('admit').disabled=!!r.entered;el('result').hidden=false;
 }
 async function inspect(value){
   stop();reset();const turn=serial;
-  if(!/^SL1:[0-9a-f]{64}$/.test(value)){el('status').textContent='Ce QR code ne correspond pas au mariage.';return;}
-  try{const code=value.slice(4);const out=await api('verifier',{code},key);if(turn!==serial)return;current=code;render(out.record);}catch(e){if(turn===serial)el('status').textContent=say(e);}
+  if(!/^SL[12]:[0-9a-f]{64}$/.test(value)){el('status').textContent='Ce QR code ne correspond pas au mariage.';return;}
+  try{const code={code:value.slice(4),legacy:value.startsWith('SL1:')};const out=await api('verifier',code,key);if(turn!==serial)return;current=code;render(out.record);}catch(e){if(turn===serial)el('status').textContent=say(e);}
 }
 function decode(source,w,h){
   const factor=Math.min(1,1100/Math.max(w,h));canvas.width=Math.max(1,Math.round(w*factor));canvas.height=Math.max(1,Math.round(h*factor));
@@ -37,7 +37,7 @@ el('photo').onchange=async e=>{
 };
 el('admit').onclick=async()=>{
   const turn=serial;if(!current)return;el('admit').disabled=true;
-  try{const out=await api('admettre',{code:current},key);if(turn===serial){render(out.record);el('state').textContent='Entrée validée pour ce foyer.';}}
+  try{const out=await api('admettre',current,key);if(turn===serial){render(out.record);el('state').textContent='Entrée validée.';}}
   catch(e){if(turn===serial){if(e.record)render(e.record);else el('admit').disabled=false;el('status').textContent=say(e);}}
 };
 el('logout').onclick=()=>{stop();location.reload();};window.addEventListener('pagehide',stop);
